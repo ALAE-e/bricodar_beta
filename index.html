@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>test</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+</head>
+<body>
+    
+    <div class="lp">
+  <div class="hero">
+    <div class="badge"><span class="dot"></span> Disponible 24/7</div>
+    <h1 class="title">Solutions rapides pour<br><span>chaque panne</span></h1>
+    <p class="hero-sub">Électricité, eau, TV, internet, gaz — urgence ou problème quotidien, trouvez une solution immédiate.</p>
+    <div class="cta-row">
+<button class="btn-primary" onclick="window.location.href='tel:+212600000000'">🚨 Appeler maintenant</button>
+<button class="btn-secondary" onclick="goToServices()">
+  Voir les services
+</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">2min</div><div class="stat-lbl">Réponse rapide</div></div>
+      <div class="stat"><div class="stat-num">1200+</div><div class="stat-lbl">Problèmes résolus</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Disponible</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Services</div>
+    <h2>Tous vos problèmes, une solution</h2>
+    <p class="section-sub">Filtrez par catégorie et trouvez l'aide dont vous avez besoin.</p>
+
+    <div class="filter-row">
+      <button class="filter-btn" onclick="filterCards('urgent',this)">🚨 Urgences</button>
+      <button class="filter-btn" onclick="filterCards('normal',this)">💧 Eau</button>
+      <button class="filter-btn" onclick="filterCards('tech',this)">📺 Tech</button>
+      <button class="filter-btn" onclick="filterCards('home',this)">🏠 Maison</button>
+    </div>
+
+    <div class="cards" id="cards-grid">
+      <div class="card urgent" data-cat="urgent" onclick="sendPrompt('I have a total electrical outage, what do I do?')">
+        <span class="tag tag-urgent">Urgence</span>
+        <div class="card-icon">⚡</div>
+        <div class="card-title">Panne électrique</div>
+        <div class="card-desc">Coupure totale, court-circuit, disjoncteur</div>
+      </div>
+      <div class="card urgent" data-cat="urgent" onclick="sendPrompt('I have a major water leak, what should I do immediately?')">
+        <span class="tag tag-urgent">Urgence</span>
+        <div class="card-icon">🌊</div>
+        <div class="card-title">Fuite d'eau</div>
+        <div class="card-desc">Fuite majeure, tuyau cassé, inondation</div>
+      </div>
+      <div class="card urgent" data-cat="urgent" onclick="sendPrompt('I smell gas at home, what should I do?')">
+        <span class="tag tag-urgent">Urgence</span>
+        <div class="card-icon">🔥</div>
+        <div class="card-title">Fuite de gaz</div>
+        <div class="card-desc">Odeur de gaz, chaudière, cuisinière</div>
+      </div>
+      <div class="card normal" data-cat="normal" onclick="sendPrompt('My tap is dripping, how do I fix it?')">
+        <span class="tag tag-normal">Eau</span>
+        <div class="card-icon">🚰</div>
+        <div class="card-title">Robinet</div>
+        <div class="card-desc">Fuite, goutte, pression insuffisante</div>
+      </div>
+      <div class="card normal" data-cat="normal" onclick="sendPrompt('My water heater is not working, how do I fix it?')">
+        <span class="tag tag-normal">Eau</span>
+        <div class="card-icon">🛁</div>
+        <div class="card-title">Chauffe-eau</div>
+        <div class="card-desc">Eau froide, chauffe-eau en panne</div>
+      </div>
+      <div class="card normal" data-cat="normal" onclick="sendPrompt('My toilet is blocked or overflowing, what do I do?')">
+        <span class="tag tag-normal">Eau</span>
+        <div class="card-icon"><i class="fa-solid fa-toilet"></i></div>
+        <div class="card-title">WC bouché</div>
+        <div class="card-desc">Toilettes bouchées, écoulement lent</div>
+      </div>
+      <div class="card tech" data-cat="tech" onclick="sendPrompt('My TV has a problem, how do I fix it?')">
+        <span class="tag tag-tech">Tech</span>
+        <div class="card-icon">📺</div>
+        <div class="card-title">Réparation TV</div>
+        <div class="card-desc">Écran noir, son coupé, image floue</div>
+      </div>
+      <div class="card tech" data-cat="tech" onclick="sendPrompt('My internet connection is not working, how do I fix it?')">
+        <span class="tag tag-tech">Tech</span>
+        <div class="card-icon">📶</div>
+        <div class="card-title">Internet/Wi-Fi</div>
+        <div class="card-desc">Connexion lente, box en panne, Wi-Fi</div>
+      </div>
+      <div class="card tech" data-cat="tech" onclick="sendPrompt('My satellite dish or antenna is not working')">
+        <span class="tag tag-tech">Tech</span>
+        <div class="card-icon">📡</div>
+        <div class="card-title">Antenne / Parabole</div>
+        <div class="card-desc">Signal perdu, chaînes absentes</div>
+      </div>
+      <div class="card tech" data-cat="tech" onclick="sendPrompt('My home appliance is broken, help me fix it')">
+        <span class="tag tag-tech">Tech</span>
+        <div class="card-icon">🖥️</div>
+        <div class="card-title">Électroménager</div>
+        <div class="card-desc">Frigo, machine à laver, micro-onde</div>
+      </div>
+      <div class="card home" data-cat="home" onclick="sendPrompt('I have a problem with my door lock or window')">
+        <span class="tag tag-home">Maison</span>
+        <div class="card-icon">🔐</div>
+        <div class="card-title">Serrure / Porte</div>
+        <div class="card-desc">Serrure bloquée, porte cassée</div>
+      </div>
+      <div class="card home" data-cat="home" onclick="sendPrompt('My air conditioning or heating is not working')">
+        <span class="tag tag-home">Maison</span>
+        <div class="card-icon">❄️</div>
+        <div class="card-title">Clim / Chauffage</div>
+        <div class="card-desc">Climatiseur, radiateur, chauffage central</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="section-label">Comment ça marche</div>
+    <h2>Simple & rapide</h2>
+    <p class="section-sub">3 étapes pour résoudre votre problème.</p>
+    <div class="how-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div><div class="step-title">Décrivez votre problème</div><div class="step-desc">Expliquez la situation en quelques mots — panne, fuite, urgence.</div></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div><div class="step-title">Recevez une solution</div><div class="step-desc">Instructions claires ou mise en contact avec un expert local.</div></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div><div class="step-title">Problème résolu</div><div class="step-desc">Suivez les étapes ou planifiez une intervention selon votre besoin.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="section-label">Témoignages</div>
+    <h2>Ce que disent nos utilisateurs</h2>
+    <p class="section-sub">Des gens qui ont trouvé une solution rapide.</p>
+    <div class="testimonials">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">«&nbsp;Ma TV ne marchait plus. En 5 minutes, j'avais les étapes pour régler le problème moi-même. Incroyable !&nbsp;»</div>
+        <div class="testi-author"><div class="avatar">KA</div><div><div class="author-name">Karim A.</div><div class="author-loc">Casablanca</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">«&nbsp;Fuite d'eau à 23h, j'ai trouvé quoi faire immédiatement. Service vraiment utile en urgence.&nbsp;»</div>
+        <div class="testi-author"><div class="avatar">SB</div><div><div class="author-name">Sara B.</div><div class="author-loc">Rabat</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-bottom">
+    <h3>Un problème en ce moment ?</h3>
+    <p>Décrivez votre situation et recevez une aide immédiate.</p>
+    <button class="btn-cta" onclick="sendPrompt('I need help with a problem at home')">Obtenir de l'aide →</button>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">FixIt 🔧</div>
+    <div class="footer-links">
+      <a href="#">Accueil</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
